@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<section class="welcome-row"><div><span class="eyebrow">ACCOUNT OVERVIEW</span><h1>Hello, {{ g.user.full_name.split(' ')[0] }}.</h1><p>Here is what is happening with your CloudBank account.</p></div><a class="button button-outline" href="{{ url_for('account') }}">View account details <span aria-hidden="true">→</span></a></section>
+<section class="balance-card">
+  <div><span class="balance-label">AVAILABLE BALANCE</span><div class="balance-amount">{{ money(account.balance_paise) }}</div><div class="account-meta">Savings account <span class="meta-dot"></span> •••• {{ account.account_number[-4:] }}</div></div>
+  <div class="balance-symbol" aria-hidden="true">₹</div>
+</section>
+<section class="quick-actions" aria-label="Banking actions">
+  <a class="action-card" href="{{ url_for('deposit') }}"><span class="action-icon icon-green">＋</span><span><strong>Deposit</strong><small>Add money</small></span><span class="action-arrow">→</span></a>
+  <a class="action-card" href="{{ url_for('withdraw') }}"><span class="action-icon icon-orange">↗</span><span><strong>Withdraw</strong><small>Take money out</small></span><span class="action-arrow">→</span></a>
+  <a class="action-card" href="{{ url_for('transfer') }}"><span class="action-icon icon-blue">⇄</span><span><strong>Transfer</strong><small>Send to an account</small></span><span class="action-arrow">→</span></a>
+</section>
+<section class="stats-grid">
+  <article class="stat-card"><span class="stat-label">TOTAL CREDITS</span><strong>{{ money(totals.credits) }}</strong><small>Deposits and incoming transfers</small></article>
+  <article class="stat-card"><span class="stat-label">TOTAL DEBITS</span><strong>{{ money(totals.debits) }}</strong><small>Withdrawals and outgoing transfers</small></article>
+  <article class="stat-card"><span class="stat-label">TRANSACTIONS</span><strong>{{ totals.count }}</strong><small>Recorded account activities</small></article>
+</section>
+<div class="content-grid">
+  <section class="panel activity-panel"><div class="section-heading"><div><span class="eyebrow">ACCOUNT ACTIVITY</span><h2>Recent transactions</h2></div><a class="text-link" href="{{ url_for('transactions') }}">View all →</a></div>
+    {% if recent %}<div class="transaction-list">{% for txn in recent %}<div class="transaction-row"><span class="txn-icon {% if txn.txn_type in ['DEPOSIT','TRANSFER_IN'] %}txn-positive{% else %}txn-negative{% endif %}">{% if txn.txn_type in ['DEPOSIT','TRANSFER_IN'] %}↓{% else %}↑{% endif %}</span><div class="txn-details"><strong>{{ txn.txn_type.replace('_',' ').title() }}</strong><small>{{ txn.description }} · {{ txn.created_at[:10] }}</small></div><strong class="txn-amount {% if txn.txn_type in ['DEPOSIT','TRANSFER_IN'] %}positive{% else %}negative{% endif %}">{% if txn.txn_type in ['DEPOSIT','TRANSFER_IN'] %}+{% else %}-{% endif %}{{ money(txn.amount_paise) }}</strong></div>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">↗</span><strong>No transactions yet</strong><p>Your deposits, withdrawals and transfers will appear here.</p></div>{% endif %}
+  </section>
+  <section class="panel analytics-panel"><div class="section-heading"><div><span class="eyebrow">QUICK ANALYTICS</span><h2>Credits and debits</h2></div></div><p class="muted-copy">Monthly transaction totals for the recent period.</p>
+    {% if chart %}<div class="chart-legend"><span><i class="legend-credit"></i>Credits</span><span><i class="legend-debit"></i>Debits</span></div><div class="bar-chart">{% for item in chart %}<div class="bar-group"><div class="bars"><div class="bar bar-credit h-{{ item.credit_pct }}" title="Credits: {{ money(item.credits) }}"></div><div class="bar bar-debit h-{{ item.debit_pct }}" title="Debits: {{ money(item.debits) }}"></div></div><small>{{ item.month[5:] }}/{{ item.month[:4] }}</small></div>{% endfor %}</div>{% else %}<div class="empty-state compact"><strong>Analytics will appear here</strong><p>Record a transaction to begin building your monthly view.</p></div>{% endif %}
+  </section>
+</div>
+<div class="demo-notice"><strong>Demo only:</strong> This prototype uses a local database. It is not connected to a real bank or payment network.</div>
+{% endblock %}
