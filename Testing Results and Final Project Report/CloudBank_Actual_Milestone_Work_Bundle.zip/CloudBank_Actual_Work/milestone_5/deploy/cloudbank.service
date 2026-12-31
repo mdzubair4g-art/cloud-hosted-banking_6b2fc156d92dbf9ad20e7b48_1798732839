@@ -1,0 +1,23 @@
+[Unit]
+Description=CloudBank Flask banking application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cloudbank
+Group=cloudbank
+WorkingDirectory=/opt/cloudbank/current
+EnvironmentFile=/etc/cloudbank/cloudbank.env
+ExecStart=/opt/cloudbank/venv/bin/gunicorn --workers 2 --threads 4 --timeout 60 --bind 127.0.0.1:8000 app:app
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/cloudbank /var/log/cloudbank
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

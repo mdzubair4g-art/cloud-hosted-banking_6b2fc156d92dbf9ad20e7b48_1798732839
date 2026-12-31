@@ -1,0 +1,7 @@
+Local checks run against deployment artifacts:
+- `bash -n deploy/build_release_zip.sh`: passed.
+- `bash -n deploy/deploy_ec2.sh`: passed.
+- `bash -n deploy/health_check.sh`: passed.
+- Nginx configuration syntax test (`nginx -t` against the supplied virtual-host file): passed.
+- Runtime release ZIP generated; archive root checked to contain app.py, database.py, requirements.txt, services/, templates/, and static/.
+- Actual EC2 deployment, public URL availability, environment secret configuration, and live DynamoDB/SNS connection: not run because no AWS lab/instance is available.

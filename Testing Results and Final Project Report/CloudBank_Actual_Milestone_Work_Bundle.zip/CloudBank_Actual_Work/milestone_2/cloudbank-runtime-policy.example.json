@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudBankDynamoDBRuntime",
+      "Effect": "Allow",
+      "Action": ["dynamodb:PutItem", "dynamodb:Query", "dynamodb:DescribeTable"],
+      "Resource": [
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/CloudBankUsers",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/CloudBankUsers/index/EmailIndex",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/CloudBankTransactions",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/CloudBankTransactions/index/AccountHistoryIndex",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/CloudBankTransactions/index/ReferenceIndex"
+      ]
+    },
+    {
+      "Sid": "CloudBankSnsRuntime",
+      "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": "arn:aws:sns:REGION:ACCOUNT_ID:CloudBankBankingAlerts"
+    }
+  ]
+}

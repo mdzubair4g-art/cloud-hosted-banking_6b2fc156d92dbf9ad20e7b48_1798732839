@@ -1,0 +1,8 @@
+test_adds_missing_gsi_to_existing_active_table (test_provision_aws.ProvisionTests.test_adds_missing_gsi_to_existing_active_table) ... ok
+test_creates_table_with_on_demand_billing_and_encryption (test_provision_aws.ProvisionTests.test_creates_table_with_on_demand_billing_and_encryption) ... ok
+test_rejects_existing_table_with_wrong_primary_key (test_provision_aws.ProvisionTests.test_rejects_existing_table_with_wrong_primary_key) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
