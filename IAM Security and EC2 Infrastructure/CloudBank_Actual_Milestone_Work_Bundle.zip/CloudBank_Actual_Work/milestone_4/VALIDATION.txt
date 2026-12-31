@@ -1,0 +1,4 @@
+Local checks run against infrastructure artifact:
+- JSON parsing with `python -m json.tool`: passed.
+- CloudFormation deployment/stack validation: not run; no Troven AWS lab access is available.
+- EC2 role attachment and live DynamoDB/SNS access: not run.

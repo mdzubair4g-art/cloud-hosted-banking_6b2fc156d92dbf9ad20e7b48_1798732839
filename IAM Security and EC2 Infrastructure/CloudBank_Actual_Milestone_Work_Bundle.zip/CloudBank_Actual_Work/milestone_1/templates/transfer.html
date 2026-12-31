@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Transfer money{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">BANKING OPERATION</span><h1>Transfer money</h1><p>Send a simulated transfer to another active CloudBank demo account.</p></section>
+<div class="panel form-panel narrow-panel">
+  <div class="form-context"><span class="context-icon">⇄</span><span>Both account balances are updated together. If one update fails, the whole transfer is rolled back.</span></div>
+  <form method="post" action="{{ url_for('transfer') }}" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Recipient account number<input type="text" name="recipient_account" inputmode="numeric" pattern="[0-9]{12}" minlength="12" maxlength="12" required placeholder="12-digit account number"></label>
+    <label>Amount (INR)<div class="input-prefix"><span>₹</span><input type="number" name="amount" min="0.01" max="10000000" step="0.01" required placeholder="0.00"></div></label>
+    <p class="field-help">Transfers to your own account are not allowed. The available balance is checked before the transfer is saved.</p>
+    <button class="button button-primary button-full" type="submit">Review and record transfer</button>
+  </form>
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to overview</a>
+</div>
+{% endblock %}

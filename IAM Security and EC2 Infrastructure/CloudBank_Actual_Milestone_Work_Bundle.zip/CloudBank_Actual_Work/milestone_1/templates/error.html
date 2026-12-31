@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+<section class="panel error-panel"><span class="eyebrow">REQUEST NOT COMPLETED</span><div class="error-code">{{ code }}</div><h1>Something needs attention.</h1><p>{{ message }}</p><a class="button button-primary" href="{{ url_for('dashboard') if g.user else url_for('login') }}">Return to CloudBank</a></section>
+{% endblock %}

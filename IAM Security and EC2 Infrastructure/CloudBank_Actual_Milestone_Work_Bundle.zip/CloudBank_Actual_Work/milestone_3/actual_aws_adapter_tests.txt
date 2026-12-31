@@ -1,0 +1,10 @@
+test_account_history_uses_gsi_and_maps_template_fields (test_aws_banking.AwsBankingTests.test_account_history_uses_gsi_and_maps_template_fields) ... ok
+test_normal_transaction_sends_one_sns_message (test_aws_banking.AwsBankingTests.test_normal_transaction_sends_one_sns_message) ... ok
+test_threshold_transaction_sends_additional_risk_alert (test_aws_banking.AwsBankingTests.test_threshold_transaction_sends_additional_risk_alert) ... ok
+test_transaction_item_has_account_history_index_keys (test_aws_banking.AwsBankingTests.test_transaction_item_has_account_history_index_keys) ... ok
+test_user_item_excludes_password_material (test_aws_banking.AwsBankingTests.test_user_item_excludes_password_material) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

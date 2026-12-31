@@ -1,0 +1,11 @@
+# Install as /etc/cloudbank/cloudbank.env with root:cloudbank ownership and mode 0640.
+# Generate SECRET_KEY securely; do not use this placeholder in a real deployment.
+SECRET_KEY=REPLACE_WITH_A_RANDOM_SECRET_AT_LEAST_32_BYTES
+COOKIE_SECURE=0
+DATABASE_PATH=/var/lib/cloudbank/cloudbank.sqlite3
+AWS_INTEGRATION_ENABLED=1
+AWS_REGION=REPLACE_WITH_ASSIGNED_REGION
+DYNAMODB_USERS_TABLE=CloudBankUsers
+DYNAMODB_TRANSACTIONS_TABLE=CloudBankTransactions
+SNS_TOPIC_ARN=REPLACE_WITH_PROVISIONED_TOPIC_ARN
+SUSPICIOUS_TRANSACTION_THRESHOLD_PAISE=1000000

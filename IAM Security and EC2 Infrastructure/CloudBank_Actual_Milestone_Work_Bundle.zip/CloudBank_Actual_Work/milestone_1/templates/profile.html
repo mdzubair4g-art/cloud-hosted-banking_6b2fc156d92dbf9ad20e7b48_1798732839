@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">PERSONAL SETTINGS</span><h1>Your profile</h1><p>Update the display name associated with your demo account.</p></section>
+<div class="panel form-panel">
+  <form method="post" action="{{ url_for('profile') }}" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name<input type="text" name="full_name" value="{{ profile.full_name }}" required minlength="2" maxlength="80"></label>
+    <label>Email address<input type="email" value="{{ profile.email }}" disabled><small class="field-help">Email changes are not included in this milestone.</small></label>
+    <button class="button button-primary" type="submit">Save changes</button>
+  </form>
+</div>
+{% endblock %}

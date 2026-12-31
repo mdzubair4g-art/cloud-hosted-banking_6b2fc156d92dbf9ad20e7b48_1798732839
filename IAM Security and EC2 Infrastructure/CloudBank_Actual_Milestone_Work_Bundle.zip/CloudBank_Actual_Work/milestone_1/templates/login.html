@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro">
+    <span class="eyebrow">YOUR MONEY, CLEARLY ORGANIZED</span>
+    <h1>Banking made<br><em>easy to follow.</em></h1>
+    <p>View your account, record demo transactions, and understand your activity from one simple dashboard.</p>
+    <div class="trust-note"><span class="trust-icon">✓</span><span>Password-protected account access and private transaction history.</span></div>
+  </div>
+  <div class="panel auth-panel">
+    <div class="panel-heading"><span class="eyebrow">WELCOME BACK</span><h2>Sign in to CloudBank</h2><p>Enter the email and password used during registration.</p></div>
+    <form method="post" action="{{ url_for('login', next=request.args.get('next')) if request.args.get('next') else url_for('login') }}" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button button-primary button-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="form-foot">New to CloudBank? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</section>
+<div class="demo-notice"><strong>Important:</strong> This is a learning prototype. Transactions are simulated and do not move real money.</div>
+{% endblock %}

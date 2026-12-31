@@ -1,0 +1,13 @@
+CloudBank actual milestone work artifacts
+
+Each Milestone PDF contains actual source/configuration/scripts/tests for that milestone, not a narrative-only status report. The PDF source code is mirrored as editable files in the corresponding milestone folder.
+
+Important evidence boundary: no Troven AWS lab is available to this account at present. Milestone 2 live access, Milestone 3 live DynamoDB/SNS, Milestone 4 live EC2/IAM, Milestone 5 deployment, and Milestone 6 end-to-end test/video evidence are not fabricated.
+
+PDFs:
+Milestone_1_Web_Application_Development.pdf
+Milestone_2_AWS_Account_and_Environment_Setup.pdf
+Milestone_3_DynamoDB_Database_and_SNS_Integration.pdf
+Milestone_4_IAM_Security_and_EC2_Instance_Setup.pdf
+Milestone_5_Application_Deployment_Using_EC2.pdf
+Milestone_6_Testing_Validation_and_Final_Project_Delivery.pdf
