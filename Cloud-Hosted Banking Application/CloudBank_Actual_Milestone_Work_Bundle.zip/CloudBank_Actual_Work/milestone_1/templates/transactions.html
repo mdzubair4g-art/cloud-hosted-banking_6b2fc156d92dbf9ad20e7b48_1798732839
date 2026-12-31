@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Transactions{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">ACCOUNT ACTIVITY</span><h1>Transaction history</h1><p>Your latest 100 account entries, newest first.</p></section>
+<section class="panel history-panel">
+  {% if transactions %}<div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Reference / details</th><th>Date</th><th class="align-right">Amount</th></tr></thead><tbody>{% for txn in transactions %}<tr><td><span class="type-label">{{ txn.txn_type.replace('_',' ').title() }}</span></td><td><strong>{{ txn.reference }}</strong><small class="table-subtext">{{ txn.description }}{% if txn.counterparty_number %} · {{ txn.counterparty_number }}{% endif %}</small></td><td>{{ txn.created_at[:10] }}</td><td class="align-right"><strong class="{% if txn.txn_type in ['DEPOSIT','TRANSFER_IN'] %}positive{% else %}negative{% endif %}">{% if txn.txn_type in ['DEPOSIT','TRANSFER_IN'] %}+{% else %}-{% endif %}{{ money(txn.amount_paise) }}</strong></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">↗</span><strong>No transactions recorded</strong><p>Start with a deposit to see your account activity here.</p><a class="button button-primary" href="{{ url_for('deposit') }}">Make a deposit</a></div>{% endif %}
+</section>
+{% endblock %}

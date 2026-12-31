@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">BANKING OPERATION</span><h1>{{ page_title }}</h1><p>Enter the amount to record this operation in your demo account.</p></section>
+<div class="panel form-panel narrow-panel">
+  <div class="form-context"><span class="context-icon">₹</span><span>{{ helper }}</span></div>
+  <form method="post" action="{{ action }}" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Amount (INR)<div class="input-prefix"><span>₹</span><input type="number" name="amount" min="0.01" max="10000000" step="0.01" required placeholder="0.00"></div></label>
+    <p class="field-help">Enter an amount greater than zero. Amounts are stored in paise for accurate calculations.</p>
+    <button class="button button-primary button-full" type="submit">{{ button }}</button>
+  </form>
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to overview</a>
+</div>
+{% endblock %}

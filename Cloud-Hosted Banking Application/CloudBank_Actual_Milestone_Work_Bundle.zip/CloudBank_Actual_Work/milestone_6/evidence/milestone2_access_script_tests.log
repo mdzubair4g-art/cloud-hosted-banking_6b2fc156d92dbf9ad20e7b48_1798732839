@@ -1,0 +1,8 @@
+test_account_id_masking_handles_short_and_missing_values (test_check_troven_access.AccessCheckTests.test_account_id_masking_handles_short_and_missing_values) ... ok
+test_all_read_only_checks_pass_with_mocked_clients (test_check_troven_access.AccessCheckTests.test_all_read_only_checks_pass_with_mocked_clients) ... ok
+test_region_is_required (test_check_troven_access.AccessCheckTests.test_region_is_required) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK
