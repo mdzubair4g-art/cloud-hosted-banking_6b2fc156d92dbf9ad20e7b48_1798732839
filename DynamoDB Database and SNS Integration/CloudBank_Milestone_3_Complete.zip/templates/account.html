@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">ACCOUNT MANAGEMENT</span><h1>My account</h1><p>Review your savings account information and status.</p></section>
+<div class="panel account-detail-panel">
+  <div class="account-detail-top"><div class="account-avatar">₹</div><div><span class="eyebrow">CLOUDBANK SAVINGS</span><h2>{{ g.user.full_name }}</h2><span class="status-pill">{{ account.status }}</span></div></div>
+  <div class="detail-grid"><div><small>Account number</small><strong>{{ account.account_number }}</strong></div><div><small>Account type</small><strong>{{ account.account_type }}</strong></div><div><small>Available balance</small><strong>{{ money(account.balance_paise) }}</strong></div><div><small>Currency</small><strong>{{ account.currency }}</strong></div><div><small>Opened on</small><strong>{{ account.created_at[:10] }}</strong></div><div><small>Account holder</small><strong>{{ g.user.full_name }}</strong></div></div>
+  <div class="panel-actions"><a class="button button-outline" href="{{ url_for('profile') }}">Edit profile</a><a class="button button-primary" href="{{ url_for('transactions') }}">View transactions</a></div>
+</div>
+{% endblock %}
